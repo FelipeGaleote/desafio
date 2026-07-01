@@ -1,0 +1,16 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+scale-weighing:
+  stabilization:
+    window-size: 5
+    threshold-kg: 2.0
+    zero-weight-threshold-kg: 50.0
+    stale-buffer-timeout-minutes: 5
+  pricing:
+    min-margin: 0.05
+    max-margin: 0.20

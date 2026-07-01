@@ -1,0 +1,5 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/scale_weighing
+    username: scale_app
+    password: ${POSTGRES_PASSWORD:changeme}

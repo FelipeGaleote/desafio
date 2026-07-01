@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: scale-weighing-system
+  datasource:
+    url: jdbc:postgresql://localhost:5432/scale_weighing
+    username: scale_app
+    password: ${POSTGRES_PASSWORD:changeme}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+scale-weighing:
+  stabilization:
+    window-size: 10
+    threshold-kg: 2.0
+    zero-weight-threshold-kg: 50.0
+    stale-buffer-timeout-minutes: 5
+  pricing:
+    min-margin: 0.05
+    max-margin: 0.20
+    default-reference-capacity-tons: 500
+
+logging:
+  level:
+    com.graintransport.scaleweighing: INFO
